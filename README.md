@@ -75,7 +75,7 @@ on top of `wakeup_source_register()`/`__pm_stay_awake()`.
 | `__Set/ClearPageMovable()` removed | 6.17 | no-op'd; page migration force-disabled at init |
 | `alloc_workqueue()` WARNs without `WQ_PERCPU`/`WQ_UNBOUND` | 6.17+ | `WQ_PERCPU` on the 6 implicitly per-CPU queues; defined as `0` pre-6.17 |
 | `dma_fence_signal()` became `void` | 7.x | int-returning shim (returns 0) |
-| `shmem_file_setup()` flags → `vma_flags_t` | 7.x | wrapper via `legacy_to_vma_flags()` |
+| `shmem_file_setup()` flags → `vma_flags_t` | 7.0 | wrapper via `legacy_to_vma_flags()`; 7.0 lacks it, so set the flags directly there |
 
 **Robustness** (adopted from the cix-gpu-kmd port): `kbase_gpu_wait_cache_clean()` had an
 unbounded `wait_event_interruptible()` that hangs forever on a stuck cache flush (e.g. after
