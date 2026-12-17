@@ -3,7 +3,7 @@
 A DKMS source package for the ARM **Mali-Valhall** GPU kernel driver
 (**`valhall_kbase.ko`**), extracted from the Rockchip **rk35xx** vendor kernel
 (Linux 6.1) and **ported to build and run on mainline ARM64 kernels** (tested on
-`7.1.2-edge-rockchip64`). Targets Mali-G610 (CSF) on the Rockchip `rk` platform
+`7.1.2-edge-rockchip64` and `6.18.64-current-rockchip64`). Targets Mali-G610 (CSF) on the Rockchip `rk` platform
 (e.g. RK3588).
 
 It is assembled the same way the CIX `cix-gpu-dkms` package is: the ARM driver source

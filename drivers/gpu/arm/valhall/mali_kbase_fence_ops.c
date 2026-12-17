@@ -81,7 +81,7 @@ const struct dma_fence_ops kbase_fence_ops = { .wait = dma_fence_default_wait,
 					       .get_driver_name = kbase_fence_get_driver_name,
 					       .get_timeline_name = kbase_fence_get_timeline_name,
 					       .enable_signaling = kbase_fence_enable_signaling,
-#if (KERNEL_VERSION(7, 0, 0) > LINUX_VERSION_CODE)
+#if (KERNEL_VERSION(6, 16, 0) > LINUX_VERSION_CODE)
 					       .fence_value_str = kbase_fence_fence_value_str,
 #endif
 					       .release = kbase_fence_release };
@@ -91,7 +91,7 @@ const struct dma_fence_ops kbase_fence_ops = { .wait = dma_fence_default_wait,
 					       .get_driver_name = kbase_fence_get_driver_name,
 					       .get_timeline_name = kbase_fence_get_timeline_name,
 					       .enable_signaling = kbase_fence_enable_signaling,
-#if (KERNEL_VERSION(7, 0, 0) > LINUX_VERSION_CODE)
+#if (KERNEL_VERSION(6, 16, 0) > LINUX_VERSION_CODE)
 					       .fence_value_str = kbase_fence_fence_value_str
 #endif
 					     };
