@@ -179,11 +179,21 @@ static void kbase_platform_rk_term(struct kbase_device *kbdev)
 	struct rk_context *platform =
 		(struct rk_context *)kbdev->platform_context;
 
+	/* Run a pending power-off now rather than drop it, or the clocks and
+	 * regulator stay enabled and regulator_put() warns.
+	 */
+	if (platform && cancel_delayed_work_sync(&platform->work))
+		rk_pm_power_off_delay_work(&platform->work.work);
+
 	pm_runtime_disable(kbdev->dev);
 	kbdev->platform_context = NULL;
 
 	if (platform) {
-		cancel_delayed_work_sync(&platform->work);
+		/* System suspend turns the regulator on with the GPU off. */
+		if (platform->is_regulator_on && pm_runtime_status_suspended(kbdev->dev)) {
+			rk_pm_disable_regulator(kbdev);
+			platform->is_regulator_on = false;
+		}
 		wake_lock_destroy(&platform->wake_lock);
 		destroy_workqueue(platform->power_off_wq);
 		platform->is_powered = false;
