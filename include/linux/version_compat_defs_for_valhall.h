@@ -466,7 +466,7 @@ kbase_mm_get_unmapped_area_helper(struct mm_struct *mm, struct file *filp, unsig
 #define WQ_PERCPU 0
 #endif
 
-#if (KERNEL_VERSION(7, 0, 0) <= LINUX_VERSION_CODE)
+#if (KERNEL_VERSION(6, 15, 0) <= LINUX_VERSION_CODE)
 #include <linux/hrtimer.h>
 /* hrtimer_init() was removed in favour of hrtimer_setup(), which takes the
  * callback up front and WARNs on a NULL one. kbase initialises the timer and
@@ -508,7 +508,15 @@ static inline int kbase_dma_fence_signal_compat(struct dma_fence *fence)
 static inline struct file *kbase_shmem_file_setup_compat(const char *name, loff_t size,
 							 unsigned long flags)
 {
+#if (KERNEL_VERSION(7, 1, 0) > LINUX_VERSION_CODE)
+	/* legacy_to_vma_flags() was added in 7.1. */
+	vma_flags_t vma_flags = EMPTY_VMA_FLAGS;
+
+	vma_flags_set_word(&vma_flags, flags);
+	return shmem_file_setup(name, size, vma_flags);
+#else
 	return shmem_file_setup(name, size, legacy_to_vma_flags(flags));
+#endif
 }
 #define shmem_file_setup(name, size, flags) \
 	kbase_shmem_file_setup_compat((name), (size), (flags))

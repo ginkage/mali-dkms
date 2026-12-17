@@ -3,7 +3,7 @@
 A DKMS source package for the ARM **Mali-Valhall** GPU kernel driver
 (**`valhall_kbase.ko`**), extracted from the Rockchip **rk35xx** vendor kernel
 (Linux 6.1) and **ported to build and run on mainline ARM64 kernels** (tested on
-`7.1.2-edge-rockchip64`). Targets Mali-G610 (CSF) on the Rockchip `rk` platform
+`7.1.2-edge-rockchip64` and `6.18.64-current-rockchip64`). Targets Mali-G610 (CSF) on the Rockchip `rk` platform
 (e.g. RK3588).
 
 It is assembled the same way the CIX `cix-gpu-dkms` package is: the ARM driver source
@@ -75,7 +75,7 @@ on top of `wakeup_source_register()`/`__pm_stay_awake()`.
 | `__Set/ClearPageMovable()` removed | 6.17 | no-op'd; page migration force-disabled at init |
 | `alloc_workqueue()` WARNs without `WQ_PERCPU`/`WQ_UNBOUND` | 6.17+ | `WQ_PERCPU` on the 6 implicitly per-CPU queues; defined as `0` pre-6.17 |
 | `dma_fence_signal()` became `void` | 7.x | int-returning shim (returns 0) |
-| `shmem_file_setup()` flags → `vma_flags_t` | 7.x | wrapper via `legacy_to_vma_flags()` |
+| `shmem_file_setup()` flags → `vma_flags_t` | 7.0 | wrapper via `legacy_to_vma_flags()`; 7.0 lacks it, so set the flags directly there |
 
 **Robustness** (adopted from the cix-gpu-kmd port): `kbase_gpu_wait_cache_clean()` had an
 unbounded `wait_event_interruptible()` that hangs forever on a stuck cache flush (e.g. after
